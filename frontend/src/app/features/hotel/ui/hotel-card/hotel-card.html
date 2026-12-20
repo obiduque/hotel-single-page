@@ -1,0 +1,17 @@
+<div class="contenedor flex flex-col">
+  <img
+    [src]="hotelInfo()?.imagenTipo + ',' + hotelInfo()?.imagen"
+    [alt]="hotelInfo()?.nombre"
+    class="min-w-80 w-full min-h-80 h-auto object-cover rounded-lg"
+  />
+  <div class="flex flex-col bg-white p-2">
+    <div class="flex justify-content-between">
+        <label class="title-text fs-5">{{ hotelInfo()?.nombre }}</label>
+        <label class="general-text fs-5 estrella fw-bold">
+            <i class="bi bi-star-fill pe-2"></i>{{ hotelInfo()?.calificacion}}
+        </label>
+    </div>
+    <label class="general-text fs-6 m-1">{{ hotelInfo()?.ciudad}}, {{ hotelInfo()?.pais}}</label>
+    <label class="general-text fs-5 fw-bold m-1">Desde {{ hotelInfo()?.precioNoche | currency: 'COP' : 'symbol-narrow' : '1.0-0' }} / noche</label>
+  </div>
+</div>

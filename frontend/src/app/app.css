@@ -1,0 +1,11 @@
+.toolbar{
+    padding: 0px 10px 10px 10px !important;
+    border-bottom: 2.5px solid var(--color-linea);
+}
+.title-text{
+    font-size: 1.5rem !important;
+}
+.footer{
+    padding: 30px !important;
+    border-top: 2.5px solid var(--color-linea);
+}

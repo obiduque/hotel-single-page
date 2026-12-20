@@ -1,0 +1,4 @@
+.toolbar-admin{
+    background-color: var(--color-boton);
+    border-bottom: 3px solid var(--color-linea);
+}

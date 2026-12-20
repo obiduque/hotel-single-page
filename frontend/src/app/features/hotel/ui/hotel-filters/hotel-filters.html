@@ -1,0 +1,32 @@
+<!-- Filtro -->
+<div class="flex flex-col md:flex-row">
+  <div class="flex flex-col mt-4">
+    <label class="general-text fw-bold">Busca por nombre y presiona "Enter"</label>
+    <form [formGroup]="filtroForm" (ngSubmit)="filtrar()" class="flex gap-2 mb-4">
+      <input
+        type="text"
+        formControlName="busqueda"
+        placeholder="Nombre del hotel"
+        class="border border-gray-300 rounded-lg p-3 w-full"
+        (keydown.enter)="filtrar()"
+      />
+    </form>
+  </div>
+  <div class="flex flex-col mt-4 md:ms-4">
+    <label class="general-text fw-bold">Calificación mínima</label>
+    <div class="flex flex-row">
+      @for (item of calificaciones; track item.nota) {
+        <button
+          type="button"
+          class="btn-base border m-1"
+          [class.boton-primary]="!item.selecto"
+          [class.invert-boton-primary]="item.selecto"
+          (click)="setCalificacion(item.nota)"
+        >
+          {{ item.nota === 0.0 ? 'Todas' : item.nota + '+' }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+<!-- Fin Filtro -->

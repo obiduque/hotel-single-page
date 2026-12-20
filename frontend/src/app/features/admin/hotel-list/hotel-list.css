@@ -1,0 +1,11 @@
+th, td{
+    background-color: white;
+    padding: 1rem;
+}
+tr{
+    border: 1px solid var(--color-fondo-secundario);
+}
+span{
+    font-family: var(--font-cuerpo);
+    color: var(--color-boton);
+}

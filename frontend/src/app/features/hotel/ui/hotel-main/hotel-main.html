@@ -1,0 +1,69 @@
+<!-- Header -->
+<div class="contenedor" role="header">
+  <div class="toolbar flex justify-content-between">
+    <div class="flex flex-col md:flex-row flex-1 align-items-center my-3">
+      <span class="title-text me-1">Cado</span>
+      <span class="title-text">Hotels</span>
+    </div>
+    <div class="grid grid-cols-2 m-3 ps-5 ps-md-0">
+      <span class="general-text col-span-1 m-3 cursor-pointer" 
+      (click)="seccionHoteles.scrollIntoView({ behavior: 'smooth' })">Hoteles</span>
+      <span class="general-text col-span-1 m-3 cursor-pointer"
+      (click)="seccionContacto.scrollIntoView({ behavior: 'smooth' })">Contacto</span>
+    </div>
+  </div>
+</div>
+<!-- Fin Header -->
+<!-- Presentacion -->
+<div class="contenedor mt-5" role="presentation">
+  <div class="flex flex-col md:flex-row">
+    <div class="justify-content-start align-content-center flex-1">
+      <p class="title-text text-left text-4xl!">
+        Hoteles pensados para descansar, en cada ciudad que visites
+      </p>
+      <p class="general-text text-left fs-5 mt-2">
+        Conoce nuestra cadena, compara las calificaciones de los huéspedes y elige el hotel que
+        mejor se ajusta a tu viaje.
+      </p>
+      <button class="btn-base invert-boton-primary my-4"
+      (click)="seccionHoteles.scrollIntoView({ behavior: 'smooth' })">
+        Ver Hoteles
+      </button>
+    </div>
+    <div class="flex-1 imagen d-grid place-items-center p-2">
+      <img
+        src="..\..\main-banner.jpg"
+        alt="Banner principal"
+        class="w-full h-auto object-cover rounded-lg"
+      />
+    </div>
+  </div>
+</div>
+<!-- Fin Presentacion -->
+<!-- Listado -->
+<section #seccionHoteles>
+  <div class="contenedor">
+    <p class="title-text fs-2">Nuestros Hoteles</p>
+    <app-hotel-filters (cambioFiltro)="filtrar($event)"></app-hotel-filters>
+    <label class="general-text text-gray">Mostrando {{ hoteles().length }} hoteles</label>
+    <!-- Tarjeta -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      @for (hotel of hoteles(); track hotel.id) {
+        @if (hotel.activo){
+          <app-hotel-card [hotelInfo]="hotel"></app-hotel-card>
+        }
+      }
+    </div>
+    <!-- Fin Tarjeta -->
+  </div>
+</section>
+<!-- Fin Listado -->
+<!-- Footer -->
+<section #seccionContacto>
+  <div class="contenedor" role="footer">
+    <label class="w-full general-text fs-6 footer"
+      >Cado hoteles . correo@email.com . 888 88 88</label
+    >
+  </div>
+</section>
+<!-- Fin Footer -->

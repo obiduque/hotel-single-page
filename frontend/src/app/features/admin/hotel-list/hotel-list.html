@@ -1,0 +1,89 @@
+<div class="contenedor">
+  <p-table
+    [columns]="encabezados"
+    [value]="hoteles()"
+    [paginator]="true"
+    [rows]="5"
+    [tableStyle]="{ 'min-width': '45rem' }"
+  >
+    <!-- Encabezados -->
+    <ng-template #header let-columns>
+      <tr>
+        @for (col of columns; track col.field) {
+          <th [pSortableColumn]="col.field" class="general-text text-gray-500 justify-center">
+            {{ col.header }}
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <!-- Filas con diseño personalizado por columna -->
+    <ng-template #body let-hotel let-columns="columns">
+      <tr>
+        @for (col of columns; track col.field) {
+          <td>
+            @switch (col.tipo) {
+              @case ('hotel-ciudad') {
+                <div class="flex flex-col">
+                  <span class="fw-bold">{{ hotel.nombre }}</span>
+                  <span class="general-text !fw-lighter text-gray-500!">{{ hotel.ciudad }}</span>
+                </div>
+              }
+
+              @case ('calificacion') {
+                <div class="inline-flex items-center gap-1.5">
+                  <i class="pi pi-star-fill text-black"></i>
+                  <span>{{ hotel.calificacion.toFixed(1) }}</span>
+                </div>
+              }
+
+              @case ('moneda') {
+                <span>
+                  {{ hotel.precioNoche | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+                </span>
+              }
+
+              @case ('boolean') {
+                @if (hotel.activo) {
+                  <span class="px-3 m-2 rounded-full bg-green-300 text-green-700">Activo</span>
+                } @else {
+                  <span class="px-3 m-2 rounded-full bg-olive-300 text-oive-700">Inactivo</span>
+                }
+              }
+
+              <!-- 4. Botón de acción -->
+              @case ('acciones') {
+                <div class="flex flex-col justify-content-start">
+                  <button type="button" class="btn-base boton-primary text-sm py-2 px-3 border-0!"
+                  [class.hidden]="!hotel.activo" (click)="showForm(hotel)">
+                    Editar
+                  </button>
+                  <button type="button" class="btn-base boton-delete text-sm py-2 px-3 border-0!"
+                  [class.hidden]="!hotel.activo" (click)="borrarHotel(hotel)">
+                    Eliminar
+                  </button>
+                </div>
+              }
+
+              @default {
+                {{ hotel[col.field] }}
+              }
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+  <!-- Formulario -->
+<p-dialog
+  [(visible)]="mostrarModal"
+  [modal]="true"
+  [style]="{ width: '100%', backgroundColor: 'var(--color-fondo-primario)' }"
+  [draggable]="false"
+>
+  @if (mostrarModal()) {
+    <app-hotel-form [hotel]="hotelSeleccionado" (cerrar)="hideForm()" />
+  }
+</p-dialog>
+<!-- Fin Formulario -->

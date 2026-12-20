@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+appsettings.Production.json
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# General
+.env
+*.log
+.DS_Store

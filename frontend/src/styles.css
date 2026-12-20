@@ -1,0 +1,73 @@
+/* You can add global styles to this file, and also import other style files */
+@layer bootstrap, primeng, tailwind-base, tailwind-utilities;
+
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "primeicons/primeicons.css";
+@import "tailwindcss";
+:root{
+    /*Colores*/
+    --color-boton: #16243B;
+    --color-linea: #C9A24B;
+    --color-resaltado: #8A6420;
+    --color-fondo-primario: #FBF8F2;
+    --color-fondo-secundario: #E4DAC6;
+    --color-error: #B3261E;
+    /*Fuentes*/
+    --font-primaria: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-cuerpo: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+body{
+    background-color: var(--color-fondo-primario);
+}
+.title-text{
+    font-family: var(--font-primaria);
+    font-weight: bold;
+}
+.general-text{
+    font-family: var(--font-cuerpo);
+}
+.btn-base {
+    font-weight: bold;
+    border-radius: 1rem;
+    padding: 0.75rem;
+    width: 100%;
+}
+.text-dark{
+    color: var(--color-boton);
+}
+.boton-primary {
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+}
+.invert-boton-primary {
+    border: none !important;
+    background-color: var(--color-boton) !important;
+    color: white
+}
+.boton-delete {
+    border: 1px solid red;
+    background-color: white;
+    color: red;
+}
+.admin-boton-primary {
+    border: 1px solid var(--color-fondo-secundario) !important;
+    background-color: var(--color-boton) !important;
+    color: var(--color-fondo-secundario)
+}
+.contenedor{
+    margin: 0.5rem 2rem 0.5rem 2rem;
+}
+.imagen{
+    background-color: var(--color-fondo-secundario);
+    border-radius: 1rem;
+    margin: 1.5rem;
+}
+input{
+    background-color: white;
+    border: 1px solid black;
+}
+.estrella{
+    color: var(--color-resaltado);
+}
